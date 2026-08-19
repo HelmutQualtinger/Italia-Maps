@@ -35,9 +35,10 @@ external CDN dependency — SVG province shapes are pre-projected into `path` d-
 Key JS pieces in `index.html`:
 
 - `I18N` — one object per language (`de`/`it`/`en`) holding every UI string plus a nested
-  `metrics` map (`income`, `lifeExpectancy`, `fertility`, `temperature`) with each metric's
-  label, formatter, and unit label. Adding a metric means adding an entry to `metrics` in
-  *all three* language blocks, plus the matching field on every feature in `MAP_DATA`. Adding
+  `metrics` map (`income`, `lifeExpectancy`, `fertility`, `temperature`, `precipitation`,
+  `populationDensity`) with each metric's label, formatter, and unit label. Adding a metric
+  means adding an entry to `metrics` in *all three* language blocks, plus the matching field
+  on every feature in `MAP_DATA`, plus a `<button data-metric="...">` in `#metric-menu`. Adding
   a language means adding a new top-level key with every field the other two have.
 - `currentLang` — persisted to `localStorage['lang']`, defaulting to the browser's language if
   it's one of `de`/`it`/`en`. `t()` returns the active language's `I18N` entry;
@@ -69,11 +70,13 @@ Key JS pieces in `index.html`:
 `index.html` is fully self-contained — the JSON files below are kept as human-readable source
 data and provenance, but the page does not fetch them:
 
-- `map_data.json` — the full dataset embedded in `index.html` (province SVG paths + all four
+- `map_data.json` — the full dataset embedded in `index.html` (province SVG paths + all six
   metrics per province). This is what actually gets inlined into the page.
 - `income_by_province.json`, `life_expectancy_by_province.json`, `fertility_by_province.json`,
-  `temperature_by_province.json` — one metric each, keyed by province sigla (e.g. `"MI"`,
-  `"TO"`), as pulled from source.
+  `temperature_by_province.json`, `precipitation_by_province.json`,
+  `density_by_province.json`, `population_by_province.json` — one metric each (population is
+  the raw input `density` was computed from, not a metric on the map itself), keyed by
+  province sigla (e.g. `"MI"`, `"TO"`), as pulled from source.
 - `og-image-source.html` / `og-image.png` — the Open Graph / Twitter Card preview image (a
   1200×630 static HTML card with the same pre-colored mini map as the main page, screenshotted
   and cropped to size). Regenerate both if the color ramp or headline copy changes; there is no
@@ -96,6 +99,19 @@ data and provenance, but the page does not fetch them:
   latest non-missing year (2021 or 2022). Nuoro has no ISTAT station record at all — its value
   is a rough estimate from independent climate-data sites, not an official figure. Barletta-
   Andria-Trani's three co-capitals are averaged into one value.
+- **Precipitation**: ISTAT — same "Dati meteoclimatici ed idrologici" XLSX as temperature
+  (Tavola 2), total annual precipitation (mm) of the province capital municipality, 2023 where
+  available (Parma, Modena, Ferrara, Ravenna, Frosinone, Oristano fall back to 2021/2022).
+  Unlike temperature, every capital has a value here — no Nuoro-style gap. Not inverted: heavy
+  rain reads blue, drought reads red, matching how rainfall maps are conventionally drawn.
+- **Population density**: computed, not fetched pre-computed — resident population (ISTAT
+  SDMX, dataflow `IT1,22_389,1.0`, `DATA_TYPE=JAN`, `SEX=9`, `AGE=TOTAL`,
+  `MARITAL_STATUS=99`, 1 January 2025) divided by land area (ISTAT SDMX, dataflow
+  `IT1,729_1050,1.0`, `DATA_TYPE=TOTAREA2`, km², 2023). Both source series sum exactly to
+  Italy's published totals (58,943,464 residents; 302,109.57 km²), which is how they were
+  validated. Population density is heavily right-skewed (Napoli ≈2,511/km² vs. a ≈173/km²
+  median) — the linear "Value" color scale is dominated by that handful of dense provinces;
+  the "Rank" view reads much better for this metric.
 - **Province boundaries**: OpenPolis/ISTAT-Limits GeoJSON, simplified and re-projected
   (equirectangular, cos-latitude corrected) into the SVG paths baked into `map_data.json`.
   Sud Sardegna's boundary is a manual union of the four historical provinces it replaced
