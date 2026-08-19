@@ -5,12 +5,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single self-contained HTML page (`index.html`) showing an interactive choropleth map of
-Italy's 107 provinces, with a popup-menu toggle between four metrics: average income, life
-expectancy at birth, total fertility rate, and mean annual temperature. The page supports
-DE/IT/EN language switching and a manual light/dark theme toggle (with a glow accent in dark
-mode). There is no build step, no server-side code, and no package.json — the page is opened
-directly in a browser or served as a static file. It is deployed via GitHub Pages at
-`https://helmutqualtinger.github.io/Italia-Maps/`.
+Italy's 107 provinces, with a popup-menu toggle between seven metrics: average income, life
+expectancy at birth, total fertility rate, mean annual temperature, annual precipitation,
+population density, and a live current-temperature reading fetched client-side from Open-Meteo.
+The page supports DE/IT/EN language switching and a manual light/dark theme toggle (with a glow
+accent in dark mode). There is no build step, no server-side code, and no package.json — the
+page is opened directly in a browser or served as a static file. It is deployed via GitHub
+Pages at `https://helmutqualtinger.github.io/Italia-Maps/`.
 
 ## Running / previewing
 
@@ -64,19 +65,44 @@ Key JS pieces in `index.html`:
   `transition` on `box-shadow` for glow-bearing elements — Chromium fails to animate a
   box-shadow whose value is entirely `var()`-driven and gets stuck at the pre-toggle value
   (confirmed via `getComputedStyle`); the glow is applied instantly instead.
+- `currentTemperature` ("Temperatur jetzt") is the one metric fetched live, client-side, from
+  Open-Meteo's forecast API — everything else is baked into `MAP_DATA` at data-prep time. Each
+  feature carries `lat`/`lon` (the province capital's geocoded coordinates); `loadLiveTemperatures()`
+  batches all 107 into a *single* Open-Meteo request (`?latitude=lat1,lat2,…&longitude=lon1,lon2,…`
+  — Open-Meteo returns one array entry per coordinate pair, in request order) rather than 107
+  separate calls, both for speed and so the free API doesn't rate-limit/block the page. The
+  result is cached in `localStorage['italiaMaps.liveTemp.v1']` as `{ts, data}` for
+  `LIVE_TEMP_TTL_MS` (1 hour); a fresh fetch only happens once that expires. On fetch failure it
+  falls back to a stale cache if one exists, otherwise leaves whatever value is already in
+  memory alone — never crashes or blanks the map. Every feature's `currentTemperature` is
+  seeded to its static `temperature` (the historical average) at page load specifically so nothing
+  in `paint()`/`metricStats()`/`colorFor()` ever has to null-check it; the live fetch just
+  overwrites that placeholder once it lands, then calls `paint()` again if that metric is
+  active. `updateLiveStatus()` (called from `paint()`) shows a loading-vs-updated-at-HH:MM
+  string next to the toolbar (`#live-status`) whenever this metric is selected. If you add
+  another live-fetched metric, follow the same seed-with-a-static-fallback pattern rather than
+  threading null checks through the shared rendering code — that's what makes one async metric
+  coexist with six synchronous ones without special-casing everywhere.
 
 ### Data files (source data, not read by `index.html` at runtime)
 
 `index.html` is fully self-contained — the JSON files below are kept as human-readable source
 data and provenance, but the page does not fetch them:
 
-- `map_data.json` — the full dataset embedded in `index.html` (province SVG paths + all six
-  metrics per province). This is what actually gets inlined into the page.
+- `map_data.json` — the full dataset embedded in `index.html` (province SVG paths + all
+  static metrics + `lat`/`lon` per province). This is what actually gets inlined into the page;
+  `currentTemperature` is not in here — it's fetched live at runtime (see above).
 - `income_by_province.json`, `life_expectancy_by_province.json`, `fertility_by_province.json`,
   `temperature_by_province.json`, `precipitation_by_province.json`,
   `density_by_province.json`, `population_by_province.json` — one metric each (population is
   the raw input `density` was computed from, not a metric on the map itself), keyed by
   province sigla (e.g. `"MI"`, `"TO"`), as pulled from source.
+- `capital_coords_by_province.json` — `{acr: {lat, lon}}` for each province capital, geocoded
+  via Open-Meteo's geocoding API (`geocoding-api.open-meteo.com/v1/search`) and disambiguated
+  by matching the returned `admin1` region against the province's known region. This is what
+  gets folded into `map_data.json`'s `lat`/`lon` fields and is what the live-temperature fetch
+  queries against — re-geocode from here (not from scratch) if you need to regenerate
+  `map_data.json`.
 - `og-image-source.html` / `og-image.png` — the Open Graph / Twitter Card preview image (a
   1200×630 static HTML card with the same pre-colored mini map as the main page, screenshotted
   and cropped to size). Regenerate both if the color ramp or headline copy changes; there is no
@@ -112,6 +138,12 @@ data and provenance, but the page does not fetch them:
   validated. Population density is heavily right-skewed (Napoli ≈2,511/km² vs. a ≈173/km²
   median) — the linear "Value" color scale is dominated by that handful of dense provinces;
   the "Rank" view reads much better for this metric.
+- **Current temperature**: Open-Meteo (`api.open-meteo.com/v1/forecast`, `current=temperature_2m`),
+  fetched live in the visitor's browser, not baked into `map_data.json` — see the
+  `loadLiveTemperatures()` note above for the batching/caching mechanics. Coordinates are the
+  same province-capital points as the historical temperature/precipitation metrics, geocoded
+  separately (see `capital_coords_by_province.json` above) since Open-Meteo needs lat/lon, not
+  city names.
 - **Province boundaries**: OpenPolis/ISTAT-Limits GeoJSON, simplified and re-projected
   (equirectangular, cos-latitude corrected) into the SVG paths baked into `map_data.json`.
   Sud Sardegna's boundary is a manual union of the four historical provinces it replaced
