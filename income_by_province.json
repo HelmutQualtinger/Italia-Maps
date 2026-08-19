@@ -1,0 +1,537 @@
+{
+ "PD": {
+  "income": 26428,
+  "region": "Veneto",
+  "taxpayers": 711543
+ },
+ "LO": {
+  "income": 26202,
+  "region": "Lombardia",
+  "taxpayers": 170990
+ },
+ "LC": {
+  "income": 28229,
+  "region": "Lombardia",
+  "taxpayers": 256781
+ },
+ "SI": {
+  "income": 25196,
+  "region": "Toscana",
+  "taxpayers": 204299
+ },
+ "OR": {
+  "income": 18668,
+  "region": "Sardegna",
+  "taxpayers": 105650
+ },
+ "PE": {
+  "income": 21654,
+  "region": "Abruzzo",
+  "taxpayers": 225128
+ },
+ "MI": {
+  "income": 32636,
+  "region": "Lombardia",
+  "taxpayers": 2466123
+ },
+ "PZ": {
+  "income": 19376,
+  "region": "Basilicata",
+  "taxpayers": 242795
+ },
+ "RG": {
+  "income": 17093,
+  "region": "Sicilia",
+  "taxpayers": 210081
+ },
+ "FG": {
+  "income": 17484,
+  "region": "Puglia",
+  "taxpayers": 393558
+ },
+ "CN": {
+  "income": 24619,
+  "region": "Piemonte",
+  "taxpayers": 450385
+ },
+ "MT": {
+  "income": 18848,
+  "region": "Basilicata",
+  "taxpayers": 134740
+ },
+ "AQ": {
+  "income": 21808,
+  "region": "Abruzzo",
+  "taxpayers": 211685
+ },
+ "RI": {
+  "income": 21734,
+  "region": "Lazio",
+  "taxpayers": 108072
+ },
+ "BZ": {
+  "income": 28160,
+  "region": "Trentino Alto Adige(P.A.Bolzano)",
+  "taxpayers": 447058
+ },
+ "SA": {
+  "income": 19092,
+  "region": "Campania",
+  "taxpayers": 689743
+ },
+ "NA": {
+  "income": 20697,
+  "region": "Campania",
+  "taxpayers": 1654316
+ },
+ "CT": {
+  "income": 19640,
+  "region": "Sicilia",
+  "taxpayers": 623669
+ },
+ "FR": {
+  "income": 20397,
+  "region": "Lazio",
+  "taxpayers": 316277
+ },
+ "CS": {
+  "income": 17237,
+  "region": "Calabria",
+  "taxpayers": 437269
+ },
+ "BS": {
+  "income": 25609,
+  "region": "Lombardia",
+  "taxpayers": 941285
+ },
+ "PU": {
+  "income": 23235,
+  "region": "Marche",
+  "taxpayers": 272569
+ },
+ "MN": {
+  "income": 24733,
+  "region": "Lombardia",
+  "taxpayers": 308425
+ },
+ "CR": {
+  "income": 25784,
+  "region": "Lombardia",
+  "taxpayers": 269987
+ },
+ "VT": {
+  "income": 21242,
+  "region": "Lazio",
+  "taxpayers": 221446
+ },
+ "VV": {
+  "income": 16948,
+  "region": "Calabria",
+  "taxpayers": 99095
+ },
+ "AP": {
+  "income": 22202,
+  "region": "Marche",
+  "taxpayers": 154400
+ },
+ "TR": {
+  "income": 21991,
+  "region": "Umbria",
+  "taxpayers": 166381
+ },
+ "BA": {
+  "income": 20706,
+  "region": "Puglia",
+  "taxpayers": 845316
+ },
+ "CL": {
+  "income": 17927,
+  "region": "Sicilia",
+  "taxpayers": 152197
+ },
+ "CB": {
+  "income": 18980,
+  "region": "Molise",
+  "taxpayers": 151923
+ },
+ "IS": {
+  "income": 19080,
+  "region": "Molise",
+  "taxpayers": 59172
+ },
+ "AL": {
+  "income": 24547,
+  "region": "Piemonte",
+  "taxpayers": 309756
+ },
+ "BG": {
+  "income": 26271,
+  "region": "Lombardia",
+  "taxpayers": 835977
+ },
+ "RO": {
+  "income": 22570,
+  "region": "Veneto",
+  "taxpayers": 180739
+ },
+ "VR": {
+  "income": 25148,
+  "region": "Veneto",
+  "taxpayers": 721821
+ },
+ "RM": {
+  "income": 27680,
+  "region": "Lazio",
+  "taxpayers": 2978241
+ },
+ "RC": {
+  "income": 18054,
+  "region": "Calabria",
+  "taxpayers": 329498
+ },
+ "PC": {
+  "income": 26306,
+  "region": "Emilia Romagna",
+  "taxpayers": 223419
+ },
+ "SS": {
+  "income": 20414,
+  "region": "Sardegna",
+  "taxpayers": 338725
+ },
+ "EN": {
+  "income": 17524,
+  "region": "Sicilia",
+  "taxpayers": 98941
+ },
+ "PT": {
+  "income": 22867,
+  "region": "Toscana",
+  "taxpayers": 216921
+ },
+ "AT": {
+  "income": 23837,
+  "region": "Piemonte",
+  "taxpayers": 157489
+ },
+ "TO": {
+  "income": 26488,
+  "region": "Piemonte",
+  "taxpayers": 1667397
+ },
+ "BL": {
+  "income": 24984,
+  "region": "Veneto",
+  "taxpayers": 164941
+ },
+ "VA": {
+  "income": 26254,
+  "region": "Lombardia",
+  "taxpayers": 644014
+ },
+ "MB": {
+  "income": 28733,
+  "region": "Lombardia",
+  "taxpayers": 662544
+ },
+ "NO": {
+  "income": 26424,
+  "region": "Piemonte",
+  "taxpayers": 274987
+ },
+ "AG": {
+  "income": 17041,
+  "region": "Sicilia",
+  "taxpayers": 252682
+ },
+ "AN": {
+  "income": 24220,
+  "region": "Marche",
+  "taxpayers": 358261
+ },
+ "VI": {
+  "income": 25679,
+  "region": "Veneto",
+  "taxpayers": 659252
+ },
+ "AO": {
+  "income": 26164,
+  "region": "Valle d'Aosta",
+  "taxpayers": 99231
+ },
+ "AV": {
+  "income": 19003,
+  "region": "Campania",
+  "taxpayers": 267608
+ },
+ "UD": {
+  "income": 25010,
+  "region": "Friuli Venezia Giulia",
+  "taxpayers": 415330
+ },
+ "CE": {
+  "income": 19137,
+  "region": "Campania",
+  "taxpayers": 534369
+ },
+ "BI": {
+  "income": 24503,
+  "region": "Piemonte",
+  "taxpayers": 134283
+ },
+ "BN": {
+  "income": 18419,
+  "region": "Campania",
+  "taxpayers": 177729
+ },
+ "IM": {
+  "income": 21438,
+  "region": "Liguria",
+  "taxpayers": 155369
+ },
+ "TN": {
+  "income": 25682,
+  "region": "Trentino Alto Adige(P.A.Trento)",
+  "taxpayers": 443328
+ },
+ "PV": {
+  "income": 25586,
+  "region": "Lombardia",
+  "taxpayers": 408210
+ },
+ "VC": {
+  "income": 24299,
+  "region": "Piemonte",
+  "taxpayers": 128494
+ },
+ "SV": {
+  "income": 24295,
+  "region": "Liguria",
+  "taxpayers": 210398
+ },
+ "TE": {
+  "income": 20307,
+  "region": "Abruzzo",
+  "taxpayers": 224904
+ },
+ "SO": {
+  "income": 23549,
+  "region": "Lombardia",
+  "taxpayers": 138843
+ },
+ "PR": {
+  "income": 28072,
+  "region": "Emilia Romagna",
+  "taxpayers": 350209
+ },
+ "CO": {
+  "income": 25891,
+  "region": "Lombardia",
+  "taxpayers": 439014
+ },
+ "CZ": {
+  "income": 18690,
+  "region": "Calabria",
+  "taxpayers": 221074
+ },
+ "RE": {
+  "income": 26838,
+  "region": "Emilia Romagna",
+  "taxpayers": 403665
+ },
+ "TP": {
+  "income": 18050,
+  "region": "Sicilia",
+  "taxpayers": 264786
+ },
+ "ME": {
+  "income": 19642,
+  "region": "Sicilia",
+  "taxpayers": 393929
+ },
+ "LE": {
+  "income": 18324,
+  "region": "Puglia",
+  "taxpayers": 536350
+ },
+ "RA": {
+  "income": 24761,
+  "region": "Emilia Romagna",
+  "taxpayers": 311132
+ },
+ "PA": {
+  "income": 20436,
+  "region": "Sicilia",
+  "taxpayers": 702313
+ },
+ "FM": {
+  "income": 21234,
+  "region": "Marche",
+  "taxpayers": 127663
+ },
+ "CH": {
+  "income": 20382,
+  "region": "Abruzzo",
+  "taxpayers": 274694
+ },
+ "TV": {
+  "income": 25570,
+  "region": "Veneto",
+  "taxpayers": 674300
+ },
+ "LU": {
+  "income": 24351,
+  "region": "Toscana",
+  "taxpayers": 289341
+ },
+ "SP": {
+  "income": 25206,
+  "region": "Liguria",
+  "taxpayers": 165079
+ },
+ "PN": {
+  "income": 25182,
+  "region": "Friuli Venezia Giulia",
+  "taxpayers": 243586
+ },
+ "BT": {
+  "income": 17306,
+  "region": "Puglia",
+  "taxpayers": 243974
+ },
+ "AR": {
+  "income": 24039,
+  "region": "Toscana",
+  "taxpayers": 258631
+ },
+ "VE": {
+  "income": 24952,
+  "region": "Veneto",
+  "taxpayers": 653537
+ },
+ "VB": {
+  "income": 22681,
+  "region": "Piemonte",
+  "taxpayers": 116902
+ },
+ "BO": {
+  "income": 28794,
+  "region": "Emilia Romagna",
+  "taxpayers": 805264
+ },
+ "MC": {
+  "income": 22729,
+  "region": "Marche",
+  "taxpayers": 233546
+ },
+ "LT": {
+  "income": 20437,
+  "region": "Lazio",
+  "taxpayers": 394989
+ },
+ "NU": {
+  "income": 18296,
+  "region": "Sardegna",
+  "taxpayers": 141781
+ },
+ "SU": {
+  "income": 18059,
+  "region": "Sardegna",
+  "taxpayers": 228101
+ },
+ "GR": {
+  "income": 22248,
+  "region": "Toscana",
+  "taxpayers": 168222
+ },
+ "GE": {
+  "income": 26113,
+  "region": "Liguria",
+  "taxpayers": 668973
+ },
+ "FE": {
+  "income": 23953,
+  "region": "Emilia Romagna",
+  "taxpayers": 272902
+ },
+ "CA": {
+  "income": 23961,
+  "region": "Sardegna",
+  "taxpayers": 290247
+ },
+ "PG": {
+  "income": 22311,
+  "region": "Umbria",
+  "taxpayers": 502222
+ },
+ "SR": {
+  "income": 19307,
+  "region": "Sicilia",
+  "taxpayers": 237762
+ },
+ "MS": {
+  "income": 23062,
+  "region": "Toscana",
+  "taxpayers": 140356
+ },
+ "TA": {
+  "income": 19410,
+  "region": "Puglia",
+  "taxpayers": 373869
+ },
+ "PI": {
+  "income": 25224,
+  "region": "Toscana",
+  "taxpayers": 313507
+ },
+ "FI": {
+  "income": 26757,
+  "region": "Toscana",
+  "taxpayers": 765721
+ },
+ "FC": {
+  "income": 24190,
+  "region": "Emilia Romagna",
+  "taxpayers": 313887
+ },
+ "MO": {
+  "income": 27274,
+  "region": "Emilia Romagna",
+  "taxpayers": 548298
+ },
+ "RN": {
+  "income": 22277,
+  "region": "Emilia Romagna",
+  "taxpayers": 271075
+ },
+ "KR": {
+  "income": 16704,
+  "region": "Calabria",
+  "taxpayers": 95371
+ },
+ "LI": {
+  "income": 24311,
+  "region": "Toscana",
+  "taxpayers": 249551
+ },
+ "BR": {
+  "income": 18469,
+  "region": "Puglia",
+  "taxpayers": 263965
+ },
+ "PO": {
+  "income": 23339,
+  "region": "Toscana",
+  "taxpayers": 202397
+ },
+ "GO": {
+  "income": 23639,
+  "region": "Friuli Venezia Giulia",
+  "taxpayers": 111733
+ },
+ "TS": {
+  "income": 26649,
+  "region": "Friuli Venezia Giulia",
+  "taxpayers": 184379
+ }
+}
