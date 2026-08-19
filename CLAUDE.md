@@ -5,9 +5,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single self-contained HTML page (`index.html`) showing an interactive choropleth map of
-Italy's 107 provinces, with a toggle between three metrics: average income, life expectancy
-at birth, and total fertility rate. There is no build step, no server-side code, and no
-package.json — the page is opened directly in a browser or served as a static file.
+Italy's 107 provinces, with a popup-menu toggle between four metrics: average income, life
+expectancy at birth, total fertility rate, and mean annual temperature. The page supports
+DE/IT/EN language switching and a manual light/dark theme toggle (with a glow accent in dark
+mode). There is no build step, no server-side code, and no package.json — the page is opened
+directly in a browser or served as a static file. It is deployed via GitHub Pages at
+`https://helmutqualtinger.github.io/Italia-Maps/`.
 
 ## Running / previewing
 
@@ -30,24 +33,51 @@ external CDN dependency — SVG province shapes are pre-projected into `path` d-
 -prep time (see below), not computed in the browser.
 
 Key JS pieces in `index.html`:
-- `METRICS` — config object (one entry per toggle-able metric: `income`, `lifeExpectancy`,
-  `fertility`) holding the field name, formatter, and unit label. Adding a fourth metric means
-  adding an entry here plus the matching field on every feature in `MAP_DATA`.
-- `RAMP` / `rampColor()` — the sequential blue color scale (light→dark) shared by all metrics.
+
+- `I18N` — one object per language (`de`/`it`/`en`) holding every UI string plus a nested
+  `metrics` map (`income`, `lifeExpectancy`, `fertility`, `temperature`) with each metric's
+  label, formatter, and unit label. Adding a metric means adding an entry to `metrics` in
+  *all three* language blocks, plus the matching field on every feature in `MAP_DATA`. Adding
+  a language means adding a new top-level key with every field the other two have.
+- `currentLang` — persisted to `localStorage['lang']`, defaulting to the browser's language if
+  it's one of `de`/`it`/`en`. `t()` returns the active language's `I18N` entry;
+  `applyTexts()` pushes it into the DOM (labels, placeholders, footer, `<title>`, `lang` attr).
+- `RAMP` / `rampColor()` — a diverging red→neutral→blue color scale (bad→good) shared by all
+  metrics. `INVERT_METRICS` (currently just `temperature`) flips which end of the ramp a high
+  value maps to, since "high = good" doesn't hold for temperature the way it does for the
+  other three; `colorFor()` and the legend gradient (`LEGEND_GRADIENT` /
+  `LEGEND_GRADIENT_REV`) both consult it. The rank-view legend labels (`rankNumLabel`) are
+  intentionally invert-independent — rank 1 and rank N always sit on the same left/right side
+  of the bar regardless of `INVERT_METRICS`, only the *color* at each end flips.
 - `paint()` — recomputes stats for the active metric and repaints province fills, legend,
-  stat cards, and the rank list. Called on every metric/view toggle.
+  stat cards, and the rank list. Called on every metric/view/language toggle.
 - `currentView` (`'value'` vs `'rank'`) — switches coloring between raw value and percentile
   rank, independent of which metric is selected.
+- Metric selection is a popup menu (`#metric-dropdown` / `#metric-trigger` / `#metric-menu`),
+  not a segmented button row — opens on trigger click, closes on outside click, Escape, or
+  item selection. The Wert/Rang (value/rank) toggle is still a two-button segmented control.
+- Theme: `theme` persisted to `localStorage['theme']`, defaulting to
+  `prefers-color-scheme`. Applied via `data-theme="light"|"dark"` on `<html>`; the dark-mode
+  CSS custom properties `--glow`/`--glow-strong` drive the glow accents (transparent in light
+  mode, so the same `box-shadow`/`filter` rules are safe in both themes). Do **not** add a CSS
+  `transition` on `box-shadow` for glow-bearing elements — Chromium fails to animate a
+  box-shadow whose value is entirely `var()`-driven and gets stuck at the pre-toggle value
+  (confirmed via `getComputedStyle`); the glow is applied instantly instead.
 
 ### Data files (source data, not read by `index.html` at runtime)
 
 `index.html` is fully self-contained — the JSON files below are kept as human-readable source
 data and provenance, but the page does not fetch them:
 
-- `map_data.json` — the full dataset embedded in `index.html` (province SVG paths + all three
+- `map_data.json` — the full dataset embedded in `index.html` (province SVG paths + all four
   metrics per province). This is what actually gets inlined into the page.
-- `income_by_province.json`, `life_expectancy_by_province.json`, `fertility_by_province.json` —
-  one metric each, keyed by province sigla (e.g. `"MI"`, `"TO"`), as pulled from source.
+- `income_by_province.json`, `life_expectancy_by_province.json`, `fertility_by_province.json`,
+  `temperature_by_province.json` — one metric each, keyed by province sigla (e.g. `"MI"`,
+  `"TO"`), as pulled from source.
+- `og-image-source.html` / `og-image.png` — the Open Graph / Twitter Card preview image (a
+  1200×630 static HTML card with the same pre-colored mini map as the main page, screenshotted
+  and cropped to size). Regenerate both if the color ramp or headline copy changes; there is no
+  build script, just re-run the same Python color-computation + screenshot steps by hand.
 
 ### Data provenance
 
@@ -59,6 +89,13 @@ data and provenance, but the page does not fetch them:
   (`esploradati.istat.it/SDMXWS/rest`), dataflow `IT1,26_295,1.0`, `DATA_TYPE=LIFEXP`.
 - **Fertility**: ISTAT — Indicatori di fecondità, total fertility rate (all citizenships), 2023.
   Same SDMX API, dataflow `IT1,25_326,1.0`, `DATA_TYPE=TOTFERR`.
+- **Temperature**: ISTAT — "Dati meteoclimatici ed idrologici", mean annual temperature of the
+  province capital municipality (Tavola 1 of the yearly XLSX release under
+  istat.it/tavole-di-dati, not the SDMX API — this table isn't in SDMX). 2023 where available;
+  a handful of cities (Parma, Modena, Ravenna, Rimini, Macerata, Oristano) fall back to their
+  latest non-missing year (2021 or 2022). Nuoro has no ISTAT station record at all — its value
+  is a rough estimate from independent climate-data sites, not an official figure. Barletta-
+  Andria-Trani's three co-capitals are averaged into one value.
 - **Province boundaries**: OpenPolis/ISTAT-Limits GeoJSON, simplified and re-projected
   (equirectangular, cos-latitude corrected) into the SVG paths baked into `map_data.json`.
   Sud Sardegna's boundary is a manual union of the four historical provinces it replaced
@@ -69,8 +106,11 @@ If you need to re-fetch or extend a metric from ISTAT's SDMX API: territorial co
 provinces don't follow one consistent pattern (most are 5-char NUTS3 codes like `ITC11`, but
 newer provinces — Monza, Fermo, Barletta-Andria-Trani, Sud Sardegna — use non-standard `IT1xx`
 codes, and a few names differ slightly from this repo's naming, e.g. ISTAT's "Bolzano / Bozen"
-vs. this repo's "Bolzano/Bozen"). The API also rate-limits to ~5 requests/minute and rejects
-very long `REF_AREA` OR-lists (chunk province codes into groups of ~12 joined by `+`).
+vs. this repo's "Bolzano/Bozen", or "Reggio di Calabria" vs. "Reggio Calabria"). The API also
+rate-limits to ~5 requests/minute and rejects very long `REF_AREA` OR-lists (chunk province
+codes into groups of ~12 joined by `+`). Not every ISTAT dataset is on the SDMX API — the
+temperature table above is a plain XLSX download instead; check istat.it's own "Tavole di dati"
+pages before assuming SDMX has what you need.
 
 ## Regenerating `index.html` from the JSON files
 
