@@ -1,0 +1,644 @@
+{
+  "CH": {
+    "party": "Fratelli d'Italia",
+    "share": 26.7,
+    "votes": 46597,
+    "total": 174231
+  },
+  "AQ": {
+    "party": "Fratelli d'Italia",
+    "share": 32.2,
+    "votes": 43519,
+    "total": 135064
+  },
+  "PE": {
+    "party": "Fratelli d'Italia",
+    "share": 26.3,
+    "votes": 39528,
+    "total": 150404
+  },
+  "TE": {
+    "party": "Fratelli d'Italia",
+    "share": 27.1,
+    "votes": 37995,
+    "total": 140417
+  },
+  "MT": {
+    "party": "Movimento 5 Stelle",
+    "share": 26.7,
+    "votes": 20870,
+    "total": 78159
+  },
+  "PZ": {
+    "party": "Movimento 5 Stelle",
+    "share": 23.8,
+    "votes": 37878,
+    "total": 159494
+  },
+  "CZ": {
+    "party": "Movimento 5 Stelle",
+    "share": 28.8,
+    "votes": 37615,
+    "total": 130714
+  },
+  "CS": {
+    "party": "Movimento 5 Stelle",
+    "share": 35.5,
+    "votes": 95061,
+    "total": 267976
+  },
+  "KR": {
+    "party": "Movimento 5 Stelle",
+    "share": 38.5,
+    "votes": 21352,
+    "total": 55486
+  },
+  "RC": {
+    "party": "Fratelli d'Italia",
+    "share": 21.8,
+    "votes": 40372,
+    "total": 185336
+  },
+  "VV": {
+    "party": "Forza Italia",
+    "share": 24.9,
+    "votes": 14392,
+    "total": 57683
+  },
+  "NA": {
+    "party": "Movimento 5 Stelle",
+    "share": 41.6,
+    "votes": 474816,
+    "total": 1140827
+  },
+  "AV": {
+    "party": "Movimento 5 Stelle",
+    "share": 26.2,
+    "votes": 45604,
+    "total": 174196
+  },
+  "BN": {
+    "party": "Movimento 5 Stelle",
+    "share": 21.6,
+    "votes": 25861,
+    "total": 119578
+  },
+  "CE": {
+    "party": "Movimento 5 Stelle",
+    "share": 34.5,
+    "votes": 121758,
+    "total": 353411
+  },
+  "SA": {
+    "party": "Fratelli d'Italia",
+    "share": 24.7,
+    "votes": 110091,
+    "total": 445799
+  },
+  "BO": {
+    "party": "Partito Democratico",
+    "share": 31.9,
+    "votes": 169222,
+    "total": 530491
+  },
+  "FE": {
+    "party": "Fratelli d'Italia",
+    "share": 30.5,
+    "votes": 53119,
+    "total": 173968
+  },
+  "FC": {
+    "party": "Partito Democratico",
+    "share": 26.9,
+    "votes": 53225,
+    "total": 197993
+  },
+  "MO": {
+    "party": "Partito Democratico",
+    "share": 29.6,
+    "votes": 104979,
+    "total": 355021
+  },
+  "PR": {
+    "party": "Fratelli d'Italia",
+    "share": 27.8,
+    "votes": 59834,
+    "total": 215091
+  },
+  "PC": {
+    "party": "Fratelli d'Italia",
+    "share": 34.0,
+    "votes": 46000,
+    "total": 135258
+  },
+  "RA": {
+    "party": "Partito Democratico",
+    "share": 30.0,
+    "votes": 58846,
+    "total": 196448
+  },
+  "RE": {
+    "party": "Partito Democratico",
+    "share": 30.0,
+    "votes": 79275,
+    "total": 264176
+  },
+  "RN": {
+    "party": "Fratelli d'Italia",
+    "share": 28.9,
+    "votes": 46983,
+    "total": 162294
+  },
+  "GO": {
+    "party": "Fratelli d'Italia",
+    "share": 26.0,
+    "votes": 16595,
+    "total": 63724
+  },
+  "PN": {
+    "party": "Fratelli d'Italia",
+    "share": 34.3,
+    "votes": 50766,
+    "total": 147912
+  },
+  "TS": {
+    "party": "Fratelli d'Italia",
+    "share": 29.1,
+    "votes": 29417,
+    "total": 101265
+  },
+  "UD": {
+    "party": "Fratelli d'Italia",
+    "share": 32.4,
+    "votes": 80942,
+    "total": 249909
+  },
+  "RM": {
+    "party": "Fratelli d'Italia",
+    "share": 30.7,
+    "votes": 584806,
+    "total": 1905211
+  },
+  "FR": {
+    "party": "Fratelli d'Italia",
+    "share": 32.0,
+    "votes": 71272,
+    "total": 222555
+  },
+  "LT": {
+    "party": "Fratelli d'Italia",
+    "share": 31.9,
+    "votes": 79446,
+    "total": 249042
+  },
+  "RI": {
+    "party": "Fratelli d'Italia",
+    "share": 36.2,
+    "votes": 26715,
+    "total": 73714
+  },
+  "VT": {
+    "party": "Fratelli d'Italia",
+    "share": 39.1,
+    "votes": 59914,
+    "total": 153339
+  },
+  "GE": {
+    "party": "Partito Democratico",
+    "share": 24.7,
+    "votes": 94265,
+    "total": 381796
+  },
+  "IM": {
+    "party": "Fratelli d'Italia",
+    "share": 30.1,
+    "votes": 26591,
+    "total": 88250
+  },
+  "SP": {
+    "party": "Fratelli d'Italia",
+    "share": 26.2,
+    "votes": 27075,
+    "total": 103171
+  },
+  "SV": {
+    "party": "Fratelli d'Italia",
+    "share": 27.4,
+    "votes": 35093,
+    "total": 128283
+  },
+  "MI": {
+    "party": "Fratelli d'Italia",
+    "share": 24.4,
+    "votes": 370790,
+    "total": 1517872
+  },
+  "MB": {
+    "party": "Fratelli d'Italia",
+    "share": 27.4,
+    "votes": 121582,
+    "total": 443019
+  },
+  "BG": {
+    "party": "Fratelli d'Italia",
+    "share": 31.4,
+    "votes": 177358,
+    "total": 565656
+  },
+  "CO": {
+    "party": "Fratelli d'Italia",
+    "share": 30.9,
+    "votes": 90756,
+    "total": 293309
+  },
+  "LC": {
+    "party": "Fratelli d'Italia",
+    "share": 28.5,
+    "votes": 48564,
+    "total": 170610
+  },
+  "SO": {
+    "party": "Fratelli d'Italia",
+    "share": 32.9,
+    "votes": 28409,
+    "total": 86304
+  },
+  "VA": {
+    "party": "Fratelli d'Italia",
+    "share": 30.0,
+    "votes": 127757,
+    "total": 425913
+  },
+  "BS": {
+    "party": "Fratelli d'Italia",
+    "share": 32.4,
+    "votes": 206683,
+    "total": 638501
+  },
+  "CR": {
+    "party": "Fratelli d'Italia",
+    "share": 31.9,
+    "votes": 56363,
+    "total": 176656
+  },
+  "LO": {
+    "party": "Fratelli d'Italia",
+    "share": 30.4,
+    "votes": 33362,
+    "total": 109694
+  },
+  "MN": {
+    "party": "Fratelli d'Italia",
+    "share": 30.7,
+    "votes": 59131,
+    "total": 192527
+  },
+  "PV": {
+    "party": "Fratelli d'Italia",
+    "share": 30.8,
+    "votes": 78440,
+    "total": 254960
+  },
+  "AN": {
+    "party": "Fratelli d'Italia",
+    "share": 26.8,
+    "votes": 60590,
+    "total": 225816
+  },
+  "AP": {
+    "party": "Fratelli d'Italia",
+    "share": 30.7,
+    "votes": 31538,
+    "total": 102605
+  },
+  "FM": {
+    "party": "Fratelli d'Italia",
+    "share": 33.2,
+    "votes": 27326,
+    "total": 82173
+  },
+  "MC": {
+    "party": "Fratelli d'Italia",
+    "share": 32.9,
+    "votes": 49105,
+    "total": 149445
+  },
+  "PU": {
+    "party": "Fratelli d'Italia",
+    "share": 27.2,
+    "votes": 47787,
+    "total": 175410
+  },
+  "CB": {
+    "party": "Movimento 5 Stelle",
+    "share": 26.4,
+    "votes": 23621,
+    "total": 89561
+  },
+  "IS": {
+    "party": "Fratelli d'Italia",
+    "share": 24.6,
+    "votes": 8351,
+    "total": 34014
+  },
+  "TO": {
+    "party": "Fratelli d'Italia",
+    "share": 24.1,
+    "votes": 252681,
+    "total": 1049544
+  },
+  "AL": {
+    "party": "Fratelli d'Italia",
+    "share": 29.4,
+    "votes": 56569,
+    "total": 192227
+  },
+  "AT": {
+    "party": "Fratelli d'Italia",
+    "share": 29.7,
+    "votes": 28228,
+    "total": 95056
+  },
+  "BI": {
+    "party": "Fratelli d'Italia",
+    "share": 32.5,
+    "votes": 27080,
+    "total": 83211
+  },
+  "CN": {
+    "party": "Fratelli d'Italia",
+    "share": 31.0,
+    "votes": 84848,
+    "total": 273352
+  },
+  "NO": {
+    "party": "Fratelli d'Italia",
+    "share": 30.0,
+    "votes": 51420,
+    "total": 171197
+  },
+  "VB": {
+    "party": "Fratelli d'Italia",
+    "share": 30.1,
+    "votes": 22159,
+    "total": 73504
+  },
+  "VC": {
+    "party": "Fratelli d'Italia",
+    "share": 32.6,
+    "votes": 25616,
+    "total": 78564
+  },
+  "BA": {
+    "party": "Movimento 5 Stelle",
+    "share": 27.1,
+    "votes": 144962,
+    "total": 535892
+  },
+  "BT": {
+    "party": "Movimento 5 Stelle",
+    "share": 27.6,
+    "votes": 43393,
+    "total": 157209
+  },
+  "BR": {
+    "party": "Movimento 5 Stelle",
+    "share": 28.4,
+    "votes": 45203,
+    "total": 158944
+  },
+  "FG": {
+    "party": "Movimento 5 Stelle",
+    "share": 38.9,
+    "votes": 91689,
+    "total": 235469
+  },
+  "LE": {
+    "party": "Fratelli d'Italia",
+    "share": 28.1,
+    "votes": 95701,
+    "total": 340706
+  },
+  "TA": {
+    "party": "Movimento 5 Stelle",
+    "share": 27.9,
+    "votes": 67322,
+    "total": 241041
+  },
+  "CA": {
+    "party": "Fratelli d'Italia",
+    "share": 23.8,
+    "votes": 44069,
+    "total": 185074
+  },
+  "NU": {
+    "party": "Movimento 5 Stelle",
+    "share": 23.7,
+    "votes": 18471,
+    "total": 77937
+  },
+  "OR": {
+    "party": "Fratelli d'Italia",
+    "share": 29.0,
+    "votes": 17866,
+    "total": 61661
+  },
+  "SS": {
+    "party": "Fratelli d'Italia",
+    "share": 22.9,
+    "votes": 44292,
+    "total": 193072
+  },
+  "SU": {
+    "party": "Fratelli d'Italia",
+    "share": 25.9,
+    "votes": 36305,
+    "total": 140258
+  },
+  "AG": {
+    "party": "Movimento 5 Stelle",
+    "share": 29.1,
+    "votes": 48311,
+    "total": 165964
+  },
+  "CL": {
+    "party": "Movimento 5 Stelle",
+    "share": 28.0,
+    "votes": 27847,
+    "total": 99310
+  },
+  "PA": {
+    "party": "Movimento 5 Stelle",
+    "share": 32.8,
+    "votes": 163281,
+    "total": 498574
+  },
+  "TP": {
+    "party": "Movimento 5 Stelle",
+    "share": 27.8,
+    "votes": 43812,
+    "total": 157685
+  },
+  "CT": {
+    "party": "Movimento 5 Stelle",
+    "share": 28.7,
+    "votes": 132917,
+    "total": 463485
+  },
+  "EN": {
+    "party": "Movimento 5 Stelle",
+    "share": 26.4,
+    "votes": 18761,
+    "total": 71065
+  },
+  "ME": {
+    "party": "Sud Chiama Nord",
+    "share": 29.6,
+    "votes": 81377,
+    "total": 274543
+  },
+  "RG": {
+    "party": "Movimento 5 Stelle",
+    "share": 28.3,
+    "votes": 31988,
+    "total": 112906
+  },
+  "SR": {
+    "party": "Movimento 5 Stelle",
+    "share": 33.6,
+    "votes": 50103,
+    "total": 148911
+  },
+  "AR": {
+    "party": "Fratelli d'Italia",
+    "share": 29.2,
+    "votes": 48431,
+    "total": 166005
+  },
+  "FI": {
+    "party": "Partito Democratico",
+    "share": 30.8,
+    "votes": 154413,
+    "total": 501961
+  },
+  "GR": {
+    "party": "Fratelli d'Italia",
+    "share": 33.0,
+    "votes": 33624,
+    "total": 101865
+  },
+  "LI": {
+    "party": "Partito Democratico",
+    "share": 26.2,
+    "votes": 42298,
+    "total": 161260
+  },
+  "LU": {
+    "party": "Fratelli d'Italia",
+    "share": 31.2,
+    "votes": 58435,
+    "total": 187237
+  },
+  "MS": {
+    "party": "Fratelli d'Italia",
+    "share": 26.6,
+    "votes": 24221,
+    "total": 90971
+  },
+  "PI": {
+    "party": "Fratelli d'Italia",
+    "share": 26.6,
+    "votes": 56177,
+    "total": 211265
+  },
+  "PT": {
+    "party": "Fratelli d'Italia",
+    "share": 29.6,
+    "votes": 42302,
+    "total": 142938
+  },
+  "PO": {
+    "party": "Fratelli d'Italia",
+    "share": 28.4,
+    "votes": 32794,
+    "total": 115674
+  },
+  "SI": {
+    "party": "Partito Democratico",
+    "share": 30.9,
+    "votes": 40438,
+    "total": 130789
+  },
+  "BZ": {
+    "party": "SVP",
+    "share": 43.9,
+    "votes": 91008,
+    "total": 207272
+  },
+  "TN": {
+    "party": "Fratelli d'Italia",
+    "share": 25.4,
+    "votes": 66671,
+    "total": 262364
+  },
+  "PG": {
+    "party": "Fratelli d'Italia",
+    "share": 30.9,
+    "votes": 97024,
+    "total": 313711
+  },
+  "TR": {
+    "party": "Fratelli d'Italia",
+    "share": 31.6,
+    "votes": 33818,
+    "total": 106960
+  },
+  "BL": {
+    "party": "Fratelli d'Italia",
+    "share": 34.2,
+    "votes": 32013,
+    "total": 93465
+  },
+  "TV": {
+    "party": "Fratelli d'Italia",
+    "share": 33.4,
+    "votes": 145995,
+    "total": 436957
+  },
+  "VE": {
+    "party": "Fratelli d'Italia",
+    "share": 30.5,
+    "votes": 123846,
+    "total": 405896
+  },
+  "PD": {
+    "party": "Fratelli d'Italia",
+    "share": 31.8,
+    "votes": 151988,
+    "total": 478496
+  },
+  "RO": {
+    "party": "Fratelli d'Italia",
+    "share": 34.3,
+    "votes": 39368,
+    "total": 114857
+  },
+  "VR": {
+    "party": "Fratelli d'Italia",
+    "share": 35.2,
+    "votes": 161096,
+    "total": 457627
+  },
+  "VI": {
+    "party": "Fratelli d'Italia",
+    "share": 32.6,
+    "votes": 141913,
+    "total": 435216
+  },
+  "AO": {
+    "party": "Vallée d'Aoste",
+    "share": 38.6,
+    "votes": 20763,
+    "total": 53746
+  }
+}
