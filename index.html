@@ -143,6 +143,16 @@
     gap: 8px;
     flex-wrap: wrap;
   }
+  #hover-hint {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    width: 230px;
+    flex-shrink: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: right;
+  }
   .metric-toggle {
     display: flex;
     gap: 4px;
@@ -477,7 +487,7 @@
           <button type="button" data-view="rank">Rang</button>
         </div>
       </div>
-      <div style="font-size:0.76rem; color:var(--text-secondary);" id="hover-hint">Provinz anklicken oder wählen</div>
+      <div id="hover-hint">Provinz anklicken oder wählen</div>
     </div>
     <div id="live-status" style="font-size:0.7rem; color:var(--muted); min-height:1.2em; margin:-4px 0 4px;"></div>
     <svg id="map-svg" viewBox="0 0 700 900" role="img" aria-label="Karte Italiens, Provinzen eingefärbt nach gewählter Kennzahl"><image href="italy-satellite.jpg" x="0" y="0" width="700" height="900" preserveAspectRatio="none" aria-hidden="true"></image></svg>
